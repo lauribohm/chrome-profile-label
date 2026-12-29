@@ -25,6 +25,12 @@ Your label is saved only in the Chrome profile where you add it. It isn't synced
 
 Google Chrome is a trademark of Google LLC. This extension is not affiliated with or endorsed by Google.
 
+## Links
+
+- Privacy policy URL: https://github.com/lauribohm/chrome-profile-label/blob/main/PRIVACY.md
+- Homepage URL: https://github.com/lauribohm/chrome-profile-label
+- Support URL: https://github.com/lauribohm/chrome-profile-label/issues
+
 ## Single purpose
 
 Adds a user-defined label before or after the title of each tab, so users can tell their browser profiles apart.
