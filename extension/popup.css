@@ -115,9 +115,35 @@ body {
   justify-content: space-between;
 }
 
-#status {
+.save-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   color: var(--secondary);
   font-size: 12px;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.save-status.visible {
+  opacity: 1;
+}
+
+/* Errors are shown without the checkmark. */
+.save-status svg {
+  display: none;
+  width: 12px;
+  height: 12px;
+}
+
+.save-status.saved svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-status {
+    transition: none;
+  }
 }
 
 #profileName {

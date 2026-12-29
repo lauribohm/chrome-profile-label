@@ -29,6 +29,12 @@ function startPopup(initial, deferGet = false, tab = { id: 1, reply: true }) {
   const name = element();
   const preview = element();
   const status = element();
+  const statusClasses = new Set();
+  const saveStatus = {
+    classList: {
+      toggle(name, on) { if (on) statusClasses.add(name); else statusClasses.delete(name); }
+    }
+  };
   const pageNotice = element();
   pageNotice.hidden = true;
   const noticeText = element();
@@ -40,7 +46,7 @@ function startPopup(initial, deferGet = false, tab = { id: 1, reply: true }) {
   before.checked = true;
   const inputs = [before, after];
   const elements = {
-    profileName: name, preview, status, pageNotice,
+    profileName: name, preview, saveStatus, status, pageNotice,
     pageNoticeText: noticeText, reloadTab: reloadButton
   };
   const document = {
@@ -112,6 +118,7 @@ function startPopup(initial, deferGet = false, tab = { id: 1, reply: true }) {
   return {
     name, preview, status, pageNotice, noticeText, reloadButton, reloads, settings, writes,
     updateTab(id, changes) { tabUpdated(id, changes); },
+    get statusClasses() { return [...statusClasses].sort(); },
     get timerCount() { return timers.length; },
     runTimers() { for (const timer of timers.splice(0)) timer(); },
     failNextSave() { saveError = "Storage failed"; },
@@ -190,9 +197,15 @@ test("the popup confirms a save after a pause and hides the message later", () =
   popup.choose("before");
   assert.equal(popup.timerCount, 1);
   popup.runTimers();
-  assert.equal(popup.status.textContent, "✓ Saved");
+  assert.equal(popup.status.textContent, "Saved");
+  assert.deepEqual(popup.statusClasses, ["saved", "visible"]);
+  // The text and checkmark stay in place while they fade out.
+  popup.runTimers();
+  assert.equal(popup.status.textContent, "Saved");
+  assert.deepEqual(popup.statusClasses, ["saved"]);
   popup.runTimers();
   assert.equal(popup.status.textContent, "");
+  assert.deepEqual(popup.statusClasses, []);
 });
 
 test("a save error replaces the confirmation and stays until a save succeeds", () => {
@@ -202,10 +215,11 @@ test("a save error replaces the confirmation and stays until a save succeeds", (
   popup.choose("after");
   popup.runTimers();
   assert.equal(popup.status.textContent, "Could not save settings.");
+  assert.deepEqual(popup.statusClasses, ["visible"]);
   popup.choose("before");
   assert.equal(popup.status.textContent, "");
   popup.runTimers();
-  assert.equal(popup.status.textContent, "✓ Saved");
+  assert.equal(popup.status.textContent, "Saved");
 });
 
 test("the popup restores a saved after position", () => {

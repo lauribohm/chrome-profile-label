@@ -4,6 +4,7 @@
   const pageNotice = document.getElementById("pageNotice");
   const pageNoticeText = document.getElementById("pageNoticeText");
   const reloadButton = document.getElementById("reloadTab");
+  const saveStatus = document.getElementById("saveStatus");
   const status = document.getElementById("status");
   const positionInputs = document.querySelectorAll('input[name="position"]');
   const { applyTitle, normalizeName, normalizePosition } = globalThis.ProfileTitleUtils;
@@ -11,7 +12,9 @@
   // Wait for a pause in typing before confirming the save.
   const SAVED_DELAY_MS = 600;
   const SAVED_MESSAGE_MS = 2000;
-  const SAVED_TEXT = "✓ Saved";
+  // Matches the transition in popup.css.
+  const FADE_MS = 150;
+  const SAVED_TEXT = "Saved";
   let activeTabId;
   let loadedTabId;
   let statusTimer;
@@ -23,18 +26,30 @@
     preview.textContent = applyTitle(EXAMPLE_TITLE, nameInput.value, EXAMPLE_TITLE, position);
   }
 
+  function showStatus(text) {
+    status.textContent = text;
+    saveStatus.classList.toggle("saved", text === SAVED_TEXT);
+    saveStatus.classList.toggle("visible", text !== "");
+  }
+
+  function hideStatus() {
+    saveStatus.classList.toggle("visible", false);
+    // Keep the text until it has faded out.
+    statusTimer = setTimeout(() => showStatus(""), FADE_MS);
+  }
+
   function save(settings) {
     chrome.storage.local.set(settings, () => {
       clearTimeout(statusTimer);
       if (chrome.runtime.lastError) {
-        status.textContent = "Could not save settings.";
+        showStatus("Could not save settings.");
         console.error("Could not save settings:", chrome.runtime.lastError.message);
       } else {
         // Clear an earlier error right away.
-        if (status.textContent !== SAVED_TEXT) status.textContent = "";
+        if (status.textContent !== SAVED_TEXT) showStatus("");
         statusTimer = setTimeout(() => {
-          status.textContent = SAVED_TEXT;
-          statusTimer = setTimeout(() => { status.textContent = ""; }, SAVED_MESSAGE_MS);
+          showStatus(SAVED_TEXT);
+          statusTimer = setTimeout(hideStatus, SAVED_MESSAGE_MS);
         }, SAVED_DELAY_MS);
       }
     });
@@ -44,7 +59,7 @@
     { profileName: "", position: "before" },
     (settings) => {
       if (chrome.runtime.lastError) {
-        status.textContent = "Could not load settings.";
+        showStatus("Could not load settings.");
         console.error("Could not load settings:", chrome.runtime.lastError.message);
         return;
       }
