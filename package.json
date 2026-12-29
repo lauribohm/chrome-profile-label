@@ -1,0 +1,9 @@
+{
+  "name": "profile-label",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "build": "sh scripts/build.sh"
+  }
+}

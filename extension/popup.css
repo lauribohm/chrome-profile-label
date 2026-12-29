@@ -1,0 +1,386 @@
+/* Colors and theme */
+:root {
+  color-scheme: light dark;
+  --background: #fff;
+  --foreground: #202124;
+  --secondary: #5f6368;
+  --divider: #e1e1e1;
+  --field: #f0f4f9;
+  --toolbar: #dee1e6;
+  --tab-menu: #cfd3da;
+  --tab: #fff;
+  --accent: #1a73e8;
+  --position-background: #f0f1f2;
+  --position-selected: #0b57d0;
+  --position-selected-text: #fff;
+  --position-text: #1f1f1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #202124;
+    --foreground: #e8eaed;
+    --secondary: #bdc1c6;
+    --divider: #3d4043;
+    --field: #303134;
+    --toolbar: #202124;
+    --tab-menu: #393c44;
+    --tab: #35383f;
+    --accent: #a8c7fa;
+    --position-background: #2d2e31;
+    --position-selected: #a8c7fa;
+    --position-selected-text: #062e6f;
+    --position-text: #e3e3e3;
+  }
+}
+
+/* Popup layout */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 336px;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 13px/18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shown when the active tab can't show the label */
+.page-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.page-notice[hidden],
+.page-notice button[hidden] {
+  display: none;
+}
+
+.page-notice button {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+.page-notice button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Profile label and save status */
+.settings {
+  padding: 18px 20px 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.label-row {
+  display: flex;
+  /* A fixed height keeps the layout still when the status appears. */
+  height: 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#status {
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+#profileName {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  margin-top: 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  background: var(--field);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+}
+
+#profileName::placeholder {
+  color: var(--secondary);
+}
+
+#profileName:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.help-text {
+  margin: 8px 0 18px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+/* Label position */
+.position {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 18px;
+  border: 0;
+}
+
+.position legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.position-options {
+  display: flex;
+  height: 36px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--position-background);
+}
+
+.position-option {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.position-option span {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  color: var(--position-text);
+  font-size: 12px;
+}
+
+.position-option input:checked + span {
+  background: var(--position-selected);
+  color: var(--position-selected-text);
+}
+
+.position-option input:focus-visible + span {
+  outline: 2px solid var(--position-selected);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--position-selected-text);
+}
+
+/* High contrast modes replace background colors, so mark the selection. */
+@media (forced-colors: active) {
+  .position-option input:checked + span {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .position-option input:focus-visible + span {
+    outline-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* Tab preview */
+.browser-preview {
+  display: flex;
+  height: 42px;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 0 8px;
+  margin-top: 8px;
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  background: var(--toolbar);
+}
+
+.window-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  margin-right: 4px;
+}
+
+.window-controls i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 18%);
+}
+
+.window-controls i:nth-child(2) {
+  background: #febc2e;
+}
+
+.window-controls i:nth-child(3) {
+  background: #28c840;
+}
+
+.tab-menu {
+  display: grid;
+  width: 24px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--tab-menu);
+  color: var(--secondary);
+}
+
+.tab-menu svg {
+  width: 12px;
+  height: 12px;
+}
+
+.browser-tab {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 35px;
+  flex: 1;
+  align-items: center;
+  align-self: flex-end;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 10px 10px 0 0;
+  background: var(--tab);
+}
+
+.browser-tab::before,
+.browser-tab::after {
+  position: absolute;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  content: "";
+}
+
+.browser-tab::before {
+  left: -7px;
+  background: radial-gradient(circle at top left, transparent 7px, var(--tab) 7.5px);
+}
+
+.browser-tab::after {
+  right: -7px;
+  background: radial-gradient(circle at top right, transparent 7px, var(--tab) 7.5px);
+}
+
+.tab-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+#preview {
+  overflow: hidden;
+  flex: 1;
+  font-size: 12px;
+  white-space: nowrap;
+  /* Chrome fades long titles instead of adding an ellipsis. */
+  mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+}
+
+.tab-close {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Expandable explanation */
+.good-to-know {
+  padding: 8px 20px;
+  margin-top: 16px;
+  border-top: 1px solid var(--divider);
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.good-to-know[open] {
+  padding-bottom: 12px;
+}
+
+.good-to-know summary {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.good-to-know summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.good-to-know svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.good-to-know[open] svg {
+  transform: rotate(90deg);
+}
+
+.good-to-know h2 {
+  margin: 0 0 2px;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.good-to-know summary + h2 {
+  margin-top: 8px;
+}
+
+.good-to-know ul + h2 {
+  margin-top: 6px;
+}
+
+.good-to-know ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.good-to-know li + li {
+  margin-top: 2px;
+}
