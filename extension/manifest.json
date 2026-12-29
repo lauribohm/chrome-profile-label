@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Profile Label for Google Chrome™",
   "short_name": "Profile Label",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "description": "See which Chrome profile a window belongs to. Adds your own label, such as \"Work\", to every tab title.",
   "permissions": [
     "storage"
