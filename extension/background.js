@@ -1,11 +1,6 @@
 // Marks the toolbar icon when the label can't be shown on a tab.
 const TITLE = "Profile Label for Google Chrome™";
 
-async function hasLabel() {
-  const { profileName } = await chrome.storage.local.get({ profileName: "" });
-  return typeof profileName === "string" && profileName.trim() !== "";
-}
-
 async function isBlocked(tabId) {
   const tab = await chrome.tabs.get(tabId);
   // The content script may not have started yet; "complete" triggers a new check.
@@ -20,7 +15,7 @@ async function isBlocked(tabId) {
 
 async function updateBadge(tabId) {
   try {
-    const blocked = (await hasLabel()) && (await isBlocked(tabId));
+    const blocked = await isBlocked(tabId);
     await Promise.all([
       chrome.action.setBadgeText({ tabId, text: blocked ? "i" : "" }),
       chrome.action.setTitle({
@@ -47,6 +42,7 @@ chrome.tabs.onUpdated.addListener((tabId, changes) => {
   if (changes.status === "complete") updateBadge(tabId);
 });
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  // Other tabs are checked when they are activated.
+  // A new label can work on a page that rejected the previous one. Other tabs
+  // are checked when they are activated.
   if (areaName === "local" && changes.profileName) updateTabs({ active: true });
 });

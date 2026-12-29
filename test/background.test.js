@@ -5,7 +5,7 @@ const { join } = require("node:path");
 const vm = require("node:vm");
 
 // Tabs: { status, reply }; a tab without a reply has no content script.
-function startBackground(tabs, settings = { profileName: "Work" }) {
+function startBackground(tabs) {
   const badges = {};
   const titles = {};
   const listeners = {};
@@ -18,10 +18,7 @@ function startBackground(tabs, settings = { profileName: "Work" }) {
       async setTitle({ tabId, title }) { titles[tabId] = title; }
     },
     runtime: { onInstalled: event("installed") },
-    storage: {
-      local: { async get(defaults) { return { ...defaults, ...settings }; } },
-      onChanged: event("changed")
-    },
+    storage: { onChanged: event("changed") },
     tabs: {
       onActivated: event("activated"),
       onUpdated: event("updated"),
@@ -43,7 +40,7 @@ function startBackground(tabs, settings = { profileName: "Work" }) {
   vm.runInContext(readFileSync(join(__dirname, "..", "extension", "background.js"), "utf8"),
     vm.createContext({ chrome }));
   return {
-    badges, titles, settings,
+    badges, titles,
     async fire(name, ...args) {
       listeners[name](...args);
       await new Promise((resolve) => setImmediate(resolve));
@@ -71,16 +68,20 @@ test("a loading tab is not marked before it has finished", async () => {
   assert.equal(background.badges[1], "i");
 });
 
-test("the mark follows whether a label is set", async () => {
-  const background = startBackground({ 1: { active: true }, 2: {} }, { profileName: "  " });
+test("the icon is marked even when no label is set", async () => {
+  const background = startBackground({ 1: {}, 2: { reply: true } });
+  for (const tabId of [1, 2]) await background.fire("activated", { tabId });
+  assert.deepEqual(background.badges, { 1: "i", 2: "" });
+});
+
+test("changing the label checks the active tab again", async () => {
+  const tabs = { 1: { active: true, reply: false }, 2: {} };
+  const background = startBackground(tabs);
   await background.fire("activated", { tabId: 1 });
-  assert.equal(background.badges[1], "");
-  background.settings.profileName = "Work";
+  assert.equal(background.badges[1], "i");
+  tabs[1].reply = true;
   await background.fire("changed", { profileName: {} }, "local");
-  assert.deepEqual(background.badges, { 1: "i" });
-  background.settings.profileName = "";
-  await background.fire("changed", { profileName: {} }, "local");
-  assert.equal(background.badges[1], "");
+  assert.deepEqual(background.badges, { 1: "" });
 });
 
 test("tabs opened before installation are marked", async () => {
