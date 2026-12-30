@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Profile Label for Google Chrome™",
   "short_name": "Profile Label",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "See which Chrome profile a window belongs to. Adds your own label, such as \"Work\", to every tab title.",
   "permissions": [
     "storage"
@@ -13,7 +13,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["title-utils.js", "content.js"],
+      "js": ["title-utils.js", "content.js", "theme.js"],
       "run_at": "document_start",
       "all_frames": false
     }
@@ -22,13 +22,11 @@
     "default_title": "Profile Label for Google Chrome™",
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icons/icon-16.png",
-      "32": "icons/icon-32.png"
+      "16": "icons/icon-neutral-16.png",
+      "32": "icons/icon-neutral-32.png"
     }
   },
   "icons": {
-    "16": "icons/icon-16.png",
-    "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   }
