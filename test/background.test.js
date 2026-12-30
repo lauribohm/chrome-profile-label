@@ -5,7 +5,7 @@ const { join } = require("node:path");
 const vm = require("node:vm");
 
 const NORMAL = { text: "", title: "Profile Label for Google Chrome™" };
-const RELOAD = { text: "!", title: "Reload this tab to add the label" };
+const RELOAD = { text: "↻", title: "Reload this tab to add the label" };
 const UNSUPPORTED = { text: "-", title: "Labels can't be added on this page" };
 const paths = (theme) => ({ 16: `/icons/icon-${theme}-16.png`, 32: `/icons/icon-${theme}-32.png` });
 const CHROME_PAGE = { zoomError: "Cannot access a chrome:// URL" };

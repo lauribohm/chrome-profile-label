@@ -5,7 +5,7 @@ importScripts("title-utils.js");
 const { normalizeName } = globalThis.ProfileTitleUtils;
 const THEMES = ["light", "dark"];
 const NORMAL = { text: "", title: "Profile Label for Google Chrome™" };
-const RELOAD = { text: "!", title: "Reload this tab to add the label" };
+const RELOAD = { text: "↻", title: "Reload this tab to add the label" };
 const UNSUPPORTED = { text: "-", title: "Labels can't be added on this page" };
 // The latest check of each tab, so that checks finish in order.
 const checks = new Map();
