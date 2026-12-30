@@ -13,13 +13,17 @@ How it works
 • Open the extension, type a label and choose whether it appears before or after the page title. New tabs get the label automatically.
 • If some tabs were already open when you installed the extension, reload them once.
 • Your label is visible to the websites you visit. Don't include private information.
-• Chrome doesn't allow labels on some pages, such as its settings page and the new tab page. If your label doesn't show up, try a few other websites first before you make up your mind.
+• Chrome doesn't allow labels on some pages, such as its settings page and the new tab page. If you don't see your label, try another website.
+
+Why it needs access to all websites
+
+The label is added to every page you open, so the extension has to run on every website. It uses this access only to add the label, and your browsing is never sent to us.
 
 Your label stays in your browser
 
 Your label is saved only in the Chrome profile where you add it. It isn't synced through your Google Account or sent to us. This keeps each profile's label separate, even if two profiles use the same Google Account. It also means you add the label once in each profile and on each computer.
 
-Google Chrome is a trademark of Google LLC. This extension is not affiliated with or endorsed by Google.
+Google Chrome is a trademark of Google LLC. Use of this trademark is subject to Google Permissions. This extension is not affiliated with or endorsed by Google.
 
 ## Links
 
