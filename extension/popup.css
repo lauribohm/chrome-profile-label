@@ -5,7 +5,7 @@
   --foreground: #202124;
   --secondary: #5f6368;
   --divider: #e1e1e1;
-  --field: #f0f4f9;
+  --field: #f0f1f2;
   --toolbar: #dee1e6;
   --tab-menu: #cfd3da;
   --tab: #fff;
@@ -148,7 +148,7 @@ body {
 
 #profileName {
   width: 100%;
-  height: 40px;
+  height: 36px;
   padding: 0 14px;
   margin-top: 8px;
   border: 1px solid transparent;
