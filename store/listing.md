@@ -27,6 +27,7 @@ Google Chrome is a trademark of Google LLC. Use of this trademark is subject to 
 
 ## Links
 
+- Chrome Web Store: https://chromewebstore.google.com/detail/profile-label-for-google/ipofopogpkepeggjecljohhimbbbjdje
 - Privacy policy URL: https://github.com/lauribohm/chrome-profile-label/blob/main/PRIVACY.md
 - Homepage URL: https://github.com/lauribohm/chrome-profile-label
 - Support URL: https://github.com/lauribohm/chrome-profile-label/issues

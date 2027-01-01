@@ -1,14 +1,14 @@
 # Profile Label for Google Chrome™
 
-See which Chrome profile a window belongs to. This extension adds your own label before or after every tab title, for example `Work | Gmail` or `Gmail | Work`.
+See which Chrome profile a window belongs to. This extension adds your own label before or after every tab title, for example `Work | Website` or `Website | Work`.
 
 ![The extension's popup with the label "Work" and a preview of the tab title](store/store-screenshot-1.png)
 
-## Install from source
+## Install
 
-1. Download or clone this repository.
-2. Open `chrome://extensions/` and turn on **Developer mode**.
-3. Select **Load unpacked** and choose the `extension` folder.
+1. Open [Profile Label for Google Chrome™](https://chromewebstore.google.com/detail/profile-label-for-google/ipofopogpkepeggjecljohhimbbbjdje) in the Chrome Web Store.
+2. Select **Add to Chrome**, then **Add extension**.
+3. To keep the icon visible, click the puzzle piece in the toolbar and pin the extension.
 
 Repeat this in each Chrome profile where you want a label.
 
@@ -28,7 +28,7 @@ The label is saved only in the Chrome profile where you set it. It isn't synced,
 
 ## Limitations
 
-- Chrome doesn't allow labels on its own pages, the New Tab page, or the Chrome Web Store. The toolbar icon shows an "i" badge when the label can't be shown, and the popup explains why.
+- Chrome doesn't allow labels on its own pages, the New Tab page, or the Chrome Web Store. The popup tells you when the label can't be shown. The toolbar icon also shows a badge: "↻" means the tab needs a reload, and "-" means the page can't be labeled.
 - To label files on your computer, turn on **Allow access to file URLs** in the extension's details.
 - PDFs show the file name instead of the document's own title, and the label can appear after a short delay.
 
@@ -47,6 +47,14 @@ The extension is plain HTML, CSS, and JavaScript with no dependencies. You need 
 npm test       # Run the tests
 npm run build  # Create the Chrome Web Store package in dist/
 ```
+
+To run the extension from source:
+
+1. Download or clone this repository.
+2. Open `chrome://extensions/` and turn on **Developer mode**.
+3. Select **Load unpacked** and choose the `extension` folder.
+
+If you also have the Chrome Web Store version, turn it off while testing so that the label isn't added twice.
 
 After changing the code, reload the extension in `chrome://extensions/` and then reload your open tabs. For popup changes, closing and reopening the popup is enough. Increase `version` in `extension/manifest.json` before building a new release.
 
